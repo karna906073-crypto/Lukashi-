@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KARAN CLOCK</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#0a0a0a;
+  font-family:system-ui;
+  color:#eee;
+}
+
+.wrapper{text-align:center}
+
+.brand{
+  letter-spacing:4px;
+  font-size:18px;
+  margin-bottom:16px;
+  opacity:.9;
+}
+
+.clock{
+  width:260px;
+  height:260px;
+  border-radius:50%;
+  border:1px solid #2a2a2a;
+  position:relative;
+  box-shadow:0 0 25px rgba(138,43,226,.15);
+}
+
+/* marks */
+.mark{
+  position:absolute;
+  width:2px;
+  height:8px;
+  background:#555;
+  top:6px;
+  left:50%;
+  transform-origin:50% 124px;
+}
+.mark.big{
+  height:14px;
+  background:#aaa;
+}
+
+/* hands */
+.hand{
+  position:absolute;
+  left:50%;
+  bottom:50%;
+  transform-origin:50% 100%;
+}
+
+.hour{
+  width:5px;
+  height:60px;
+  background:#ccc;
+  animation:spin 43200s linear infinite;
+}
+
+.minute{
+  width:3px;
+  height:85px;
+  background:#eee;
+  animation:spin 3600s linear infinite;
+}
+
+.second{
+  width:2px;
+  height:105px;
+  background:#8a2be2;
+  animation:spin 60s linear infinite;
+}
+
+.center{
+  width:8px;
+  height:8px;
+  background:#8a2be2;
+  border-radius:50%;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+
+@keyframes spin{
+  from{transform:translateX(-50%) rotate(0deg)}
+  to{transform:translateX(-50%) rotate(360deg)}
+}
+
+.lock{
+  margin:18px auto 8px;
+  width:14px;
+  height:12px;
+  border:2px solid #777;
+  border-radius:2px;
+  position:relative;
+}
+.lock:before{
+  content:'';
+  position:absolute;
+  width:10px;
+  height:8px;
+  border:2px solid #777;
+  border-bottom:none;
+  border-radius:6px 6px 0 0;
+  top:-10px;
+  left:-2px;
+}
+
+.time{
+  font-size:22px;
+  margin-top:6px;
+}
+
+.ampm{
+  font-size:12px;
+  opacity:.6;
+}
+</style>
+</head>
+
+<body>
+<div class="wrapper">
+
+  <div class="brand">KARAN CLOCK</div>
+
+  <div class="clock">
+    <div class="hand hour"></div>
+    <div class="hand minute"></div>
+    <div class="hand second"></div>
+    <div class="center"></div>
+
+    <!-- marks -->
+    <div class="mark big" style="transform:rotate(0deg)"></div>
+    <div class="mark" style="transform:rotate(30deg)"></div>
+    <div class="mark" style="transform:rotate(60deg)"></div>
+    <div class="mark" style="transform:rotate(90deg)"></div>
+    <div class="mark" style="transform:rotate(120deg)"></div>
+    <div class="mark" style="transform:rotate(150deg)"></div>
+    <div class="mark" style="transform:rotate(180deg)"></div>
+    <div class="mark" style="transform:rotate(210deg)"></div>
+    <div class="mark" style="transform:rotate(240deg)"></div>
+    <div class="mark" style="transform:rotate(270deg)"></div>
+    <div class="mark" style="transform:rotate(300deg)"></div>
+    <div class="mark" style="transform:rotate(330deg)"></div>
+  </div>
+
+  <div class="lock"></div>
+  <div class="time">07 : 35</div>
+  <div class="ampm">PM</div>
+
+</div>
+</body>
+</html>
